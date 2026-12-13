@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中文互联网流行语考古局 · 数字人文实验</title>
+<meta name="description" content="把 2008—2026 年的中文网络流行语当作出土文物，做一次数字考古：传播曲线、谱系关系网、文化地层。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏺</text></svg>">
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">中文互联网流行语考古局<small>MEME ARCHAEOLOGY LAB · SJTU</small></div>
+    <a class="tab on" data-go="top">序厅</a>
+    <a class="tab" data-go="hall">文物展厅</a>
+    <a class="tab" data-go="timeline">传播时间轴</a>
+    <a class="tab" data-go="net">谱系关系网</a>
+    <a class="tab" data-go="strata">文化地层</a>
+    <a class="tab" data-go="about">关于</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-tag">数字人文期末项目 · 语言演化 / 传播网络 / 文化记忆</div>
+  <h1>中文互联网流行语<em>考 古 局</em></h1>
+  <p class="sub">我们不是在追热点，我们是在挖土。2008 年以来的 <b id="heroCnt">24</b> 个网络流行语，被当作出土文物分级、断代、标注出处，并追踪它们跨越 6 个平台、90 个月的传播轨迹与彼此之间的 <b id="heroRel">23</b> 条谱系关系。</p>
+  <div class="hero-stats">
+    <div class="hstat"><b id="tot">24</b><span>件文物</span></div>
+    <div class="hstat"><b>4</b><span>个文化地层</span></div>
+    <div class="hstat"><b>6</b><span>个平台</span></div>
+    <div class="hstat"><b>90</b><span>个月跨度</span></div>
+    <div class="hstat"><b>2008—2026</b><span>断代范围</span></div>
+  </div>
+</header>
+
+<!-- ============ 展厅 ============ -->
+<section class="view" id="hall">
+  <div class="sec-head reveal">
+    <div class="kicker">EXHIBITION HALL</div>
+    <h2>一号展厅 · 出土文物</h2>
+    <p>每一件「文物」都有等级（一级 / 二级 / 三级）、出土位置（首发平台与事件）、造词机制、语义漂移记录与「现状」。点击任意卡片查看完整考古档案。</p>
+  </div>
+
+  <div class="filters reveal">
+    <span style="font-size:11px;color:#7d776b;letter-spacing:1.5px">机制</span>
+    <span id="fcat">
+      <button class="fbtn on" data-v="all">全部</button>
+      <button class="fbtn" data-v="缩略">缩略</button>
+      <button class="fbtn" data-v="空耳">空耳</button>
+      <button class="fbtn" data-v="叠词">叠词</button>
+      <button class="fbtn" data-v="句式">句式</button>
+      <button class="fbtn" data-v="象形">象形</button>
+      <button class="fbtn" data-v="旧词新义">旧词新义</button>
+    </span>
+    <span class="fsep"></span>
+    <span style="font-size:11px;color:#7d776b;letter-spacing:1.5px">首发平台</span>
+    <span id="fplat">
+      <button class="fbtn on" data-v="all">全部</button>
+      <button class="fbtn" data-v="weibo">微博</button>
+      <button class="fbtn" data-v="bilibili">B站</button>
+      <button class="fbtn" data-v="douyin">抖音</button>
+      <button class="fbtn" data-v="xiaohongshu">小红书</button>
+      <button class="fbtn" data-v="zhihu">知乎</button>
+      <button class="fbtn" data-v="wechat">微信</button>
+    </span>
+    <span class="fsep"></span>
+    <span style="font-size:11px;color:#7d776b;letter-spacing:1.5px">等级</span>
+    <span id="frank">
+      <button class="fbtn on" data-v="all">全部</button>
+      <button class="fbtn" data-v="一级文物">一级</button>
+      <button class="fbtn" data-v="二级文物">二级</button>
+      <button class="fbtn" data-v="三级文物">三级</button>
+    </span>
+    <span class="fsep"></span>
+    <span style="font-size:11px;color:#7d776b;letter-spacing:1.5px">地层</span>
+    <span id="fstr">
+      <button class="fbtn on" data-v="all">全部</button>
+      <button class="fbtn" data-v="s1">论坛</button>
+      <button class="fbtn" data-v="s2">微博</button>
+      <button class="fbtn" data-v="s3">短视频</button>
+      <button class="fbtn" data-v="s4">情绪</button>
+    </span>
+    <input id="search" placeholder="搜索梗 / 出处 / 机制…" style="margin-left:auto">
+  </div>
+  <p style="font-size:12px;color:#7d776b;margin-bottom:14px" class="reveal">共 <b id="cnt" style="color:var(--gold2)">24</b> 件展品</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ 时间轴 ============ -->
+<section class="view" id="timeline" style="padding-top:24px">
+  <div class="sec-head reveal">
+    <div class="kicker">SPREAD TIMELINE</div>
+    <h2>二号展厅 · 传播时间轴</h2>
+    <p>每条曲线是一件文物的传播强度（标准化指数，2019-01 至 2026-06，月度插值）。粗线为一级文物。鼠标划过可查看任意月份「当月最活跃的梗」。背景分带对应四次语体纪元。</p>
+  </div>
+  <div class="card reveal" style="padding:12px 8px 4px;position:relative">
+    <div class="tl-wrap"><div id="timeline"></div><div class="tl-tip" id="tip"></div></div>
+  </div>
+  <div class="legend reveal">
+    <span><i style="background:rgba(201,162,39,.9)"></i>曲线颜色仅作区分，节点颜色代表首发平台</span>
+    <span><i style="background:#e6162d"></i>微博</span><span><i style="background:#00a1d6"></i>B站</span>
+    <span><i style="background:#8a8a8a"></i>抖音</span><span><i style="background:#ff2442"></i>小红书</span>
+    <span><i style="background:#0066ff"></i>知乎</span><span><i style="background:#07c160"></i>微信</span>
+  </div>
+  <div class="gene reveal" id="gene"></div>
+</section>
+
+<!-- ============ 关系网 ============ -->
+<section class="view" id="net" style="padding-top:24px">
+  <div class="sec-head reveal">
+    <div class="kicker">GENEALOGY NETWORK</div>
+    <h2>三号展厅 · 谱系关系网</h2>
+    <p>谁衍生了谁，谁和谁是一对反义词。节点大小代表关联数量，颜色代表首发平台，橙色虚线为对立关系。点击节点查看关系详情。</p>
+  </div>
+  <div class="net-box reveal">
+    <div class="card" id="net" style="padding:8px;position:relative"><div class="tl-tip" id="net-tip"></div></div>
+    <div class="card" id="net-detail" style="padding:18px"></div>
+  </div>
+</section>
+
+<!-- ============ 地层 ============ -->
+<section class="view" id="strata" style="padding-top:24px">
+  <div class="sec-head reveal">
+    <div class="kicker">CULTURAL STRATA</div>
+    <h2>四号展厅 · 文化地层</h2>
+    <p>考古学越往下越古老。点击每一层，看看那个年代「埋」下了哪些梗——以及它们如何塑造了今天的说话方式。</p>
+  </div>
+  <div class="strata reveal" id="strata"></div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section class="view" id="about" style="padding-top:24px">
+  <div class="sec-head reveal">
+    <div class="kicker">ABOUT THIS PROJECT</div>
+    <h2>关于这个考古局</h2>
+  </div>
+  <div class="card reveal" style="padding:26px 30px;font-size:13.6px;color:#c4bdac;line-height:1.9">
+    <p><b style="color:var(--gold2)">研究问题。</b>网络流行语常被看作「速生速死」的噪音。但如果把它们放进十年的尺度，会发现造词机制在不断重复、翻新，而平台的结构决定了什么样的表达可以活下来。本项目用考古学的隐喻，把流行语当作可分级、可断代、可追溯谱系的「文物」。</p>
+    <p style="margin-top:12px"><b style="color:var(--gold2)">方法。</b>①选取 24 个 2008—2026 年间有明确出处的流行语；②按造词机制（缩略、空耳、叠词、句式、旧词新义等）与首发平台编码；③构建 2019-01 至 2026-06 的月度传播指数（基于公开报道与平台话题数据的整理与标准化，缺失月份做插值处理）；④标注 23 条同源、派生、对立关系，并划分四个文化地层。</p>
+    <p style="margin-top:12px"><b style="color:var(--gold2)">解读提示。</b>传播指数是用于可视化比较的相对强度，不是搜索量绝对值；断代与出处以可查证的公开资料为准。本网站为上海交通大学数字人文课程期末项目，纯前端实现（原生 JS + SVG，无框架依赖）。</p>
+    <p style="margin-top:16px;font-size:11.5px;color:#7d776b">数据来源：公开网络资料、平台话题页、维基与新闻报道整理 ｜ 上海交大「致远一号」提供智算服务（语料整理辅助）</p>
+  </div>
+</section>
+
+<footer>
+  <b>中文互联网流行语考古局</b><br>
+  MEME ARCHAEOLOGY LAB · 上海交通大学 数字人文课程期末项目<br>
+  © 2026 · 原生 JavaScript + SVG · 无框架
+</footer>
+
+<div class="mask" id="mask">
+  <div class="modal">
+    <button class="x" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="data/corpus.js"></script>
+<script src="js/app.js"></script>
+<script>
+  /* 演化纪元卡片 */
+  document.getElementById('gene').innerHTML = GENEALOGY.map(g =>
+    `<div><b>${g.year} · ${g.label}</b><span>${g.desc}</span></div>`).join('');
+</script>
+</body>
+</html>
